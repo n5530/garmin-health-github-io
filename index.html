@@ -788,7 +788,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     const device = document.querySelector('[data-meta="device"]');
     const sync = document.querySelector('[data-meta="last-sync"]');
     const generated = document.querySelector('[data-meta="generated"]');
-    if (device) device.textContent = (metadata.device && metadata.device.name) || 'Garmin 设备';
+    if (device) device.textContent = 'Garmin';
     if (sync) sync.textContent = '最后同步：' + fmtDateTime(metadata.last_sync && metadata.last_sync.finished_at);
     if (generated) generated.textContent = '数据版本 v' + (metadata.data_version || 1) + ' · 生成于 ' + fmtDateTime(metadata.generated_at);
   }
@@ -1223,7 +1223,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }
     const title = document.getElementById('page-date');
     title.textContent = (daily.is_today ? '今日概览 · ' : '最新数据 · ') + (daily.date || '—');
-    document.getElementById('page-subtitle').textContent = 'Garmin Daily · ' + (daily.device_name || 'Garmin 设备') + ' · 静态数据仪表盘';
+    document.getElementById('page-subtitle').textContent = 'Garmin Daily · Garmin · 静态数据仪表盘';
 
     const comp = daily.data_completeness || {};
     const chip = document.getElementById('completeness-chip');

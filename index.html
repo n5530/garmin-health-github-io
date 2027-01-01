@@ -24,6 +24,7 @@
         <a href="#trends" data-nav="trends">历史趋势</a>
         <a href="#training" data-nav="training">训练分析</a>
         <a href="#insights" data-nav="insights">数据洞察</a>
+        <a href="#plan" data-nav="plan">年度计划</a>
       </nav>
     </div>
   </header>
@@ -176,6 +177,48 @@
       </section>
 
       <p class="footer-note" id="insights-note"></p>
+    </section>
+
+    <section class="page-section" id="plan">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">2027 年度计划</h2>
+          <p class="page-subtitle" id="plan-subtitle">四件事，一整年</p>
+        </div>
+        <div class="meta-strip">
+          <span class="chip" id="plan-day-chip">—</span>
+        </div>
+      </div>
+
+      <div id="plan-hero"></div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">目标进度</h2>
+          <span class="section-note" id="plan-items-note"></span>
+        </div>
+        <div class="plan-cards" id="plan-items"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">每日节奏</h2>
+          <span class="section-note" id="plan-heat-note"></span>
+        </div>
+        <div class="panel">
+          <div id="plan-heat"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">最近的记录</h2>
+          <span class="section-note">来自手机一键记录与 Garmin 活动</span>
+        </div>
+        <div class="panel" id="plan-recent"></div>
+      </section>
+
+      <p class="footer-note" id="plan-note">俯卧撑与读书为手动记录，骑行与运动天数由 Garmin 活动自动折算</p>
     </section>
   </main>
 
@@ -614,6 +657,90 @@ table.data tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
   .panel { padding: 16px; }
   .activity-item { align-items: flex-start; }
 }
+/* ── 年度计划页（#plan） ── */
+.plan-hero {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-left: 3px solid var(--green);
+}
+.plan-hero.warn { border-left-color: var(--orange); }
+.plan-hero-main { min-width: 220px; }
+.plan-hero-label { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.plan-hero-value { font-size: 52px; font-weight: 700; line-height: 1.05; margin: 6px 0 2px; color: var(--text); }
+.plan-hero-unit { font-size: 22px; color: var(--muted); margin-left: 2px; }
+.plan-hero-sub { color: var(--muted); font-size: 13px; }
+.plan-hero-side { display: flex; flex-direction: column; gap: 8px; max-width: 420px; }
+.plan-hero-line { color: var(--text); font-size: 15px; font-weight: 600; }
+.plan-hero-weak { color: var(--orange); font-size: 13px; }
+
+.plan-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.plan-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-card.ok { border-color: rgba(22, 236, 131, .35); }
+.plan-card.warn { border-color: rgba(255, 159, 67, .35); }
+.plan-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.plan-card-label { font-size: 14px; font-weight: 650; color: var(--text); }
+.plan-tag { font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.plan-tag.ahead { color: var(--green); border-color: rgba(22, 236, 131, .4); }
+.plan-tag.track { color: var(--text); border-color: var(--line-soft); }
+.plan-tag.behind { color: var(--orange); border-color: rgba(255, 159, 67, .4); }
+.plan-card-value { font-size: 30px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.plan-card-unit { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.plan-card-target { font-size: 12px; color: var(--muted); }
+.plan-bar { position: relative; height: 8px; border-radius: 999px; background: var(--line-soft); overflow: visible; }
+.plan-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, rgba(22, 236, 131, .55), var(--green)); }
+.plan-bar-time { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px solid rgba(237, 243, 239, .5); }
+.plan-card-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.plan-card-pace { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line-soft); padding-top: 8px; }
+
+.plan-heat { overflow-x: auto; padding-bottom: 4px; }
+.plan-heat-months { display: flex; gap: 4px; min-width: max-content; padding-left: 2px; }
+.plan-month { width: 13px; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: visible; }
+.plan-heat-grid { display: flex; gap: 4px; min-width: max-content; margin-top: 4px; }
+.plan-week { display: flex; flex-direction: column; gap: 4px; }
+.plan-cell { display: block; width: 13px; height: 13px; border-radius: 4px; background: var(--line-soft); }
+.plan-cell.none { background: rgba(38, 51, 45, .3); }
+.plan-cell.l0 { background: #182420; border: 1px solid var(--line); }
+.plan-cell.l1 { background: rgba(22, 236, 131, .18); }
+.plan-cell.l2 { background: rgba(22, 236, 131, .38); }
+.plan-cell.l3 { background: rgba(22, 236, 131, .62); }
+.plan-cell.l4 { background: var(--green); }
+.plan-heat-legend { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 12px; }
+.plan-heat-hint { margin-left: 10px; }
+.plan-heat-swipe { display: none; margin-left: 10px; color: var(--muted); }
+.plan-heat-legend .plan-cell { width: 12px; height: 12px; }
+
+.plan-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.plan-log li { display: grid; grid-template-columns: 96px 1fr auto; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; align-items: center; }
+.plan-log li:last-child { border-bottom: 0; }
+.plan-log-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+.plan-log-item { color: var(--text); }
+.plan-log-amount { color: var(--green); font-variant-numeric: tabular-nums; }
+.plan-empty { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 1080px) {
+  .plan-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .plan-hero { padding: 18px; gap: 16px; }
+  .plan-hero-value { font-size: 40px; }
+  .plan-cards { grid-template-columns: 1fr; }
+  .plan-card-value { font-size: 26px; }
+  .plan-log li { grid-template-columns: 80px 1fr auto; font-size: 12px; }
+  .plan-heat-hint { display: none; }
+  .plan-heat-swipe { display: inline; }
+}
+
 </style>
 <script>
 
@@ -705,6 +832,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       'trends.json': 'trends',
       'activities.json': 'activities',
       'insights.json': 'insights',
+      'plan.json': 'plan',
     };
     if (bundleKeys[name]) {
       const bundle = await loadBundle();
@@ -809,6 +937,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     trends: '历史趋势 · Garmin Daily',
     training: '训练分析 · Garmin Daily',
     insights: '数据洞察 · Garmin Daily',
+    plan: '2027 年度计划 · Garmin Daily',
   };
 
   function markActiveNav() {
@@ -853,6 +982,8 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
         else a.removeAttribute('aria-current');
       });
       if (PAGE_TITLES[activeId]) document.title = PAGE_TITLES[activeId];
+      // 计划页的数据和图表在切换到时才渲染，避免拖慢首屏
+      if (activeId === 'plan' && window.PlanPage && window.PlanPage.render) window.PlanPage.render();
       if (opts.scroll !== false) window.scrollTo(0, 0);
       resizeCharts();
     };
@@ -1760,6 +1891,245 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+</script>
+<script>
+/* 年度计划页：只读渲染 site_data.plan / plan.json，不依赖图表库 */
+(function () {
+  const MONTHS = ['1 月', '2 月', '3 月', '4 月', '5 月', '6 月', '7 月', '8 月', '9 月', '10 月', '11 月', '12 月'];
+  const STATUS_TEXT = { ahead: '快于时间表', track: '跟得上', behind: '落后于时间表' };
+  let rendered = false;
+  let inflight = null;
+
+  function esc(v) {
+    if (window.GD && window.GD.escapeHtml) return window.GD.escapeHtml(v);
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fmtInt(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    return v.toLocaleString('zh-CN', { maximumFractionDigits: 0 });
+  }
+
+  function fmtOne(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    return v.toLocaleString('zh-CN', { maximumFractionDigits: 1 });
+  }
+
+  function fmtDate(value) {
+    if (!value) return '—';
+    const s = String(value).slice(0, 10);
+    const parts = s.split('-');
+    if (parts.length !== 3) return s;
+    return Number(parts[1]) + ' 月 ' + Number(parts[2]) + ' 日';
+  }
+
+  async function loadPlan() {
+    if (window.__PLAN_DATA__) return window.__PLAN_DATA__;
+    if (window.GD && window.GD.fetchJSON) {
+      try {
+        const p = await window.GD.fetchJSON('plan.json');
+        if (p && p.items) return p;
+      } catch (e) { /* 回退到单文件数据包 */ }
+    }
+    const res = await fetch('data/site_data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const bundle = await res.json();
+    return bundle && bundle.plan ? bundle.plan : null;
+  }
+
+  function emptyState(text) {
+    return '<div class="panel plan-empty">' + esc(text) + '</div>';
+  }
+
+  function renderHero(plan) {
+    const box = document.getElementById('plan-hero');
+    if (!box) return;
+    const overall = plan.overall || {};
+    const pct = Math.round((overall.avg || 0) * 1000) / 10;
+    const timePct = Math.round((plan.time_progress || 0) * 1000) / 10;
+    const tone = (overall.avg || 0) >= (plan.time_progress || 0) ? 'ok' : 'warn';
+    const projected = overall.projected_all_done
+      ? '按当前速度，' + fmtDate(overall.projected_all_done) + ' 四项全部完成'
+      : (overall.projection_note || '暂时算不出来');
+    const weakest = (overall.min_ratio || 0) > 0
+      ? '<span class="plan-hero-weak">最慢的是' + esc(overall.min_label) + '，完成 ' + Math.round((overall.min_ratio || 0) * 100) + '%</span>'
+      : '<span class="plan-hero-weak">第一天，还没有记录</span>';
+    box.innerHTML = ''
+      + '<div class="panel plan-hero ' + tone + '">'
+      + '  <div class="plan-hero-main">'
+      + '    <div class="plan-hero-label">四项平均完成度</div>'
+      + '    <div class="plan-hero-value">' + pct + '<span class="plan-hero-unit">%</span></div>'
+      + '    <div class="plan-hero-sub">时间已经走过 ' + timePct + '%（第 ' + plan.day_index + ' / ' + plan.days_total + ' 天，还剩 ' + plan.days_left + ' 天）</div>'
+      + '  </div>'
+      + '  <div class="plan-hero-side">'
+      + '    <div class="plan-hero-line">' + esc(projected) + '</div>'
+      + weakest
+      + '  </div>'
+      + '</div>';
+  }
+
+  function renderItems(plan) {
+    const box = document.getElementById('plan-items');
+    if (!box) return;
+    const timePct = Math.min(100, Math.round((plan.time_progress || 0) * 1000) / 10);
+    box.innerHTML = (plan.items || []).map(function (it) {
+      const pct = Math.min(100, Math.round((it.ratio || 0) * 1000) / 10);
+      const done = it.decimal ? fmtOne(it.done) : fmtInt(it.done);
+      const remain = it.decimal ? fmtOne(it.remaining) : fmtInt(it.remaining);
+      const projected = it.ratio >= 1
+        ? '已完成'
+        : (it.done <= 0
+          ? '还没开始'
+          : (it.projected_date ? '预计 ' + fmtDate(it.projected_date) : '年内按当前速度完不成'));
+      return ''
+        + '<div class="plan-card ' + esc(it.status) + '">'
+        + '  <div class="plan-card-head">'
+        + '    <span class="plan-card-label">' + esc(it.label) + '</span>'
+        + '    <span class="plan-tag ' + esc(it.status) + '">' + esc(STATUS_TEXT[it.status] || '') + '</span>'
+        + '  </div>'
+        + '  <div class="plan-card-value">' + done + '<span class="plan-card-unit">' + esc(it.unit) + '</span></div>'
+        + '  <div class="plan-card-target">目标 ' + fmtInt(it.target) + ' ' + esc(it.unit) + ' · 还差 ' + remain + '</div>'
+        + '  <div class="plan-bar" role="img" aria-label="完成 ' + pct + '%">'
+        + '    <div class="plan-bar-fill" style="width:' + pct + '%"></div>'
+        + '    <div class="plan-bar-time" style="left:' + timePct + '%" title="时间进度 ' + timePct + '%"></div>'
+        + '  </div>'
+        + '  <div class="plan-card-meta"><span>' + pct + '%</span><span>' + esc(projected) + '</span></div>'
+        + '  <div class="plan-card-pace">节奏 ' + esc(it.pace_need) + '，目前 ' + esc(it.pace_rate) + '</div>'
+        + '</div>';
+    }).join('');
+    const note = document.getElementById('plan-items-note');
+    if (note) note.textContent = '竖线是时间进度，色条超过竖线说明进度领先';
+  }
+
+  function level(score) {
+    if (score === null || score === undefined) return 'none';
+    if (score <= 0) return 'l0';
+    if (score < 0.35) return 'l1';
+    if (score < 0.7) return 'l2';
+    if (score < 1) return 'l3';
+    return 'l4';
+  }
+
+  function renderHeat(plan) {
+    const box = document.getElementById('plan-heat');
+    if (!box) return;
+    const days = plan.days || [];
+    if (!days.length) {
+      box.innerHTML = '<div class="plan-empty">还没有可显示的数据</div>';
+      return;
+    }
+    const first = new Date(days[0].d + 'T00:00:00');
+    const leading = (first.getDay() + 6) % 7; // 周一开头
+    const cols = [];
+    let col = new Array(leading).fill(null);
+    days.forEach(function (d) {
+      col.push(d);
+      if (col.length === 7) {
+        cols.push(col);
+        col = [];
+      }
+    });
+    if (col.length) {
+      while (col.length < 7) col.push(null);
+      cols.push(col);
+    }
+
+    const monthRow = cols.map(function (week) {
+      const ref = week.find(function (d) { return d && Number(d.d.slice(8, 10)) === 1; });
+      const label = ref ? MONTHS[Number(ref.d.slice(5, 7)) - 1] : '';
+      return '<span class="plan-month">' + esc(label) + '</span>';
+    }).join('');
+
+    const cells = cols.map(function (week) {
+      return '<div class="plan-week">' + week.map(function (d) {
+        if (!d) return '<i class="plan-cell none"></i>';
+        const title = d.s === null || d.s === undefined
+          ? d.d + '（未到）'
+          : d.d + ' · 俯卧撑 ' + d.p + ' 个 · 骑行 ' + d.c + ' km · 读书 ' + d.k + ' 本 · ' + (d.m ? '有运动' : '没运动');
+        return '<i class="plan-cell ' + level(d.s) + '" title="' + esc(title) + '"></i>';
+      }).join('') + '</div>';
+    }).join('');
+
+    box.innerHTML = '<div class="plan-heat">'
+      + '<div class="plan-heat-months">' + monthRow + '</div>'
+      + '<div class="plan-heat-grid">' + cells + '</div>'
+      + '<div class="plan-heat-legend">'
+      + '<span>少</span><i class="plan-cell l0"></i><i class="plan-cell l1"></i><i class="plan-cell l2"></i><i class="plan-cell l3"></i><i class="plan-cell l4"></i><span>多</span>'
+      + '<span class="plan-heat-hint">每天三项综合（俯卧撑、骑行、运动天数）</span>'
+      + '<span class="plan-heat-swipe">左右滑动看完整年</span>'
+      + '</div></div>';
+
+    const note = document.getElementById('plan-heat-note');
+    if (note) note.textContent = '颜色越深，当天越接近日均目标';
+  }
+
+  function renderRecent(plan) {
+    const box = document.getElementById('plan-recent');
+    if (!box) return;
+    const rows = plan.recent || [];
+    if (!rows.length) {
+      box.innerHTML = '<div class="plan-empty">还没有手动记录。今天做几个俯卧撑，手机上点一下就有了。</div>';
+      return;
+    }
+    box.innerHTML = '<ul class="plan-log">' + rows.map(function (r) {
+      return '<li><span class="plan-log-date">' + esc(fmtDate(r.date)) + '</span>'
+        + '<span class="plan-log-item">' + esc(r.item) + '</span>'
+        + '<span class="plan-log-amount">' + (Number(r.amount) % 1 === 0 ? fmtInt(r.amount) : fmtOne(r.amount)) + ' ' + esc(r.unit) + '</span>'
+        + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  async function render() {
+    const section = document.getElementById('plan');
+    if (!section) return;
+    if (rendered || inflight) return inflight;
+    const chip = document.getElementById('plan-day-chip');
+    inflight = (async function () {
+      let plan = null;
+      try {
+        plan = await loadPlan();
+      } catch (e) {
+        if (chip) chip.textContent = '数据未生成';
+        document.getElementById('plan-hero').innerHTML = emptyState('计划数据还没生成，等下一次站点构建完成后刷新页面。');
+        document.getElementById('plan-items').innerHTML = '';
+        document.getElementById('plan-heat').innerHTML = '';
+        document.getElementById('plan-recent').innerHTML = '';
+        return;
+      } finally {
+        inflight = null;
+      }
+      if (!plan || !plan.items) {
+        if (chip) chip.textContent = '暂无计划';
+        document.getElementById('plan-hero').innerHTML = emptyState('这一版站点还没有年度计划数据。');
+        return;
+      }
+      if (chip) chip.textContent = '第 ' + plan.day_index + ' / ' + plan.days_total + ' 天';
+      const sub = document.getElementById('plan-subtitle');
+      if (sub) {
+        sub.textContent = plan.year + ' 年，' + plan.days_left + ' 天还在前面 · 今天 ' + fmtDate(plan.today);
+      }
+      renderHero(plan);
+      renderItems(plan);
+      renderHeat(plan);
+      renderRecent(plan);
+      rendered = true;
+    })();
+    return inflight;
+  }
+
+  window.PlanPage = { render: render };
+
+  // 直接带 #plan 打开页面时，等公共脚本切完 section 后再渲染
+  window.addEventListener('hashchange', function () {
+    if ((window.location.hash || '').replace(/^#/, '') === 'plan') render();
+  });
+  document.addEventListener('DOMContentLoaded', function () {
+    if ((window.location.hash || '').replace(/^#/, '') === 'plan') render();
+  });
+})();
+
 </script>
 </body>
 </html>

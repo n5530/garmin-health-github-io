@@ -31,7 +31,7 @@
   <main class="page">
     <div id="error-box"></div>
 
-    <section class="page-section" id="daily">
+    <section class="page-section active" id="daily">
       <div class="page-head">
         <div>
           <h1 class="page-title" id="page-date">每日分析报告</h1>
@@ -220,7 +220,6 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -313,8 +312,8 @@ button, select, input { font-family: inherit; }
 
 /* ── layout ── */
 .page { max-width: 1240px; margin: 0 auto; padding: 26px 24px 56px; }
-.page-section { scroll-margin-top: 64px; }
-.page-section + .page-section { margin-top: 58px; padding-top: 26px; border-top: 1px solid var(--line-soft); }
+.page-section { display: none; }
+.page-section.active { display: block; }
 .page-head {
   display: flex;
   justify-content: space-between;
@@ -805,25 +804,75 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     }
   }
 
+  const PAGE_TITLES = {
+    daily: '每日概览 · Garmin Daily',
+    trends: '历史趋势 · Garmin Daily',
+    training: '训练分析 · Garmin Daily',
+    insights: '数据洞察 · Garmin Daily',
+  };
+
   function markActiveNav() {
     const links = Array.from(document.querySelectorAll('.nav a[data-nav]'));
-    if (!links.length) return;
-    const setActive = (nav) => links.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === nav));
-    const sections = links
-      .map((a) => {
-        const href = a.getAttribute('href') || '';
-        return href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
-      })
-      .filter(Boolean);
-    links.forEach((a) => a.addEventListener('click', () => setActive(a.getAttribute('data-nav'))));
-    if (sections.length && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.05, 0.25, 0.6] });
-      sections.forEach((section) => observer.observe(section));
-    }
-    setActive((sections[0] && sections[0].id) || links[0].getAttribute('data-nav'));
+    const sections = Array.from(document.querySelectorAll('.page-section'));
+    if (!links.length || !sections.length) return;
+
+    const ids = links.map((a) => a.getAttribute('data-nav')).filter(Boolean);
+    const defaultId = ids[0] || sections[0].id;
+
+    const routeId = () => {
+      const raw = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+      return ids.includes(raw) ? raw : defaultId;
+    };
+
+    const resizeCharts = () => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.dispatchEvent(new Event('resize'));
+          if (window.echarts) {
+            document.querySelectorAll('[_echarts_instance_]').forEach((el) => {
+              const inst = window.echarts.getInstanceByDom(el);
+              if (inst) inst.resize();
+            });
+          }
+        });
+      });
+    };
+
+    const showPage = (id, opts) => {
+      opts = opts || {};
+      let activeId = ids.includes(id) ? id : defaultId;
+      sections.forEach((section) => {
+        const active = section.id === activeId;
+        section.classList.toggle('active', active);
+        section.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      links.forEach((a) => {
+        const active = a.getAttribute('data-nav') === activeId;
+        a.classList.toggle('active', active);
+        if (active) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      if (PAGE_TITLES[activeId]) document.title = PAGE_TITLES[activeId];
+      if (opts.scroll !== false) window.scrollTo(0, 0);
+      resizeCharts();
+    };
+
+    links.forEach((a) => {
+      a.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const id = a.getAttribute('data-nav');
+        if (!ids.includes(id)) return;
+        if (routeId() !== id) window.history.pushState(null, '', '#' + id);
+        showPage(id);
+      });
+    });
+
+    const onRouteChange = () => showPage(routeId());
+    window.addEventListener('popstate', onRouteChange);
+    window.addEventListener('hashchange', onRouteChange);
+
+    showPage(routeId(), { scroll: false });
+    window.scrollTo(0, 0);
   }
 
   function showLoadError(targetId, message) {
@@ -1172,7 +1221,6 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
       GD.showLoadError('error-box', err.message);
       return;
     }
-    document.title = '每日概览 · Garmin Daily';
     const title = document.getElementById('page-date');
     title.textContent = (daily.is_today ? '今日概览 · ' : '最新数据 · ') + (daily.date || '—');
     document.getElementById('page-subtitle').textContent = 'Garmin Daily · ' + (daily.device_name || 'Garmin 设备') + ' · 静态数据仪表盘';

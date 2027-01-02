@@ -1141,10 +1141,10 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 
     const bb = m.body_battery || {};
     cards.push(GD.metricCard({
-      label: 'Body Battery（醒来）',
+      label: 'Body Battery',
       value: GD.num(bb.value, 0),
       unit: '',
-      sub: bb.ma7 != null ? '7 日均值 ' + GD.num(bb.ma7, 1) : '醒来值',
+      sub: bb.ma7 != null ? '7 日均值 ' + GD.num(bb.ma7, 1) : '日末电量',
       tone: bb.value != null ? 'good' : 'neutral',
     }));
 
@@ -1399,7 +1399,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     resting_hr: '#ff647c',
     sleep_hours: '#4daafc',
     sleep_score: '#ad8cff',
-    body_battery_wake: '#34d399',
+    body_battery_end: '#34d399',
     stress_avg: '#ffd166',
     vo2max: '#22d3ee',
     training_readiness_score: '#16ec83',
@@ -1407,7 +1407,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
     weight_kg: '#93a59b',
   };
   const ORDER = [
-    'hrv_last_night', 'resting_hr', 'sleep_hours', 'sleep_score', 'body_battery_wake',
+    'hrv_last_night', 'resting_hr', 'sleep_hours', 'sleep_score', 'body_battery_end',
     'stress_avg', 'vo2max', 'training_readiness_score', 'training_load', 'weight_kg',
   ];
 
